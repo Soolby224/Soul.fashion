@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Soul.fashion – AI Models Agency</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style/styles.css" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div id="cursor-vert"></div>
+  <div id="cursor-horiz"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="logo">
+        Soul<span class="logo-dot">.</span>fashion
+      </div>
+      <div class="nav-links">
+        <a href="#models" class="nav-link">Models</a>
+        <a href="#agency" class="nav-link">Agency</a>
+        <a href="#video" class="nav-link">Video</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+      </div>
+      <button class="nav-menu">Menu</button>
+    </div>
+  </nav>
+
+  <!-- PAGE WRAPPER -->
+  <div class="page-wrapper">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="hero-overlay"></div>
+        <img
+          id="hero-image"
+          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2864&auto=format&fit=crop"
+          alt="Soul Fashion AI Model"
+        />
+      </div>
+
+      <!-- vertical grid lines -->
+      <div class="hero-grid">
+        <div class="grid-line"></div>
+        <div class="grid-line hide-sm"></div>
+        <div class="grid-line hide-sm"></div>
+        <div class="grid-line"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-top-row">
+          <div class="mask-wrapper">
+            <div class="mask-text small-label">Est. 2024 — Paris / Tokyo</div>
+          </div>
+          <div class="mask-wrapper hide-sm">
+            <div class="mask-text small-label align-right">
+              Neural Rendering Engine v2.1
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-main">
+          <h1 class="hero-title">
+            <span class="mask-wrapper">
+              <span class="mask-text hero-line">Synthetic</span>
+            </span><br />
+            <span class="mask-wrapper">
+              <span class="mask-text hero-line hero-stroke">Humanity</span>
+            </span>
+          </h1>
+
+          <div class="hero-cta-row">
+            <button class="strict-button strict-button-inverted">
+              <span class="strict-button-inner">
+                <span>Explore Roster</span>
+                <i data-lucide="arrow-right" class="icon-xxs"></i>
+              </span>
+            </button>
+            <p class="hero-copy">
+              Redefining beauty standards through code.
+              Absolute precision. Infinite scalability.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section id="agency" class="section manifesto">
+      <div class="container manifesto-grid">
+        <div class="manifesto-left">
+          <h2 class="section-label">About Agency</h2>
+          <div class="divider"></div>
+          <button class="strict-button">
+            <span class="strict-button-inner">
+              <span>Read Manifesto</span>
+              <i data-lucide="arrow-right" class="icon-xxs"></i>
+            </span>
+          </button>
+        </div>
+        <div class="manifesto-right">
+          <div class="manifesto-text">
+            <span class="soft">We construct</span>
+            <span class="strong">digital muses</span>
+            <span class="soft">that transcend biology.</span>
+            <br /><br />
+            <span class="highlight">
+              Soul.fashion is the architecture of desire in the age of artificial intelligence.
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="models" class="section gallery">
+      <div class="gallery-inner">
+        <div class="gallery-grid">
+          <!-- Intro block -->
+          <div class="gallery-intro">
+            <h2 class="gallery-title">
+              The<br />Faces
+            </h2>
+            <p class="gallery-sub">
+              Curated collection of generated distinct identities.
+              Zero imperfections.
+            </p>
+            <button class="strict-button">
+              <span class="strict-button-inner">
+                <span>View Full Index</span>
+                <i data-lucide="arrow-right" class="icon-xxs"></i>
+              </span>
+            </button>
+          </div>
+
+          <!-- Model Cards -->
+          <div class="model-card" data-index="0">
+            <div class="model-image-wrapper">
+              <img
+                src="style/img/imgHero.png"
+                alt="Aria"
+                class="model-image"
+              />
+              <div class="grain-overlay"></div>
+            </div>
+            <div class="model-overlay">
+              <div class="model-top">
+                <span class="badge">Available</span>
+                <span class="id-label">001</span>
+              </div>
+              <div class="model-name-wrapper">
+                <h3 class="model-name">Aria</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="model-card" data-index="1">
+            <div class="model-image-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=1000&auto=format&fit=crop"
+                alt="Kael"
+                class="model-image"
+              />
+              <div class="grain-overlay"></div>
+            </div>
+            <div class="model-overlay">
+              <div class="model-top">
+                <span class="badge">Available</span>
+                <span class="id-label">002</span>
+              </div>
+              <div class="model-name-wrapper">
+                <h3 class="model-name">Kael</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="model-card" data-index="2">
+            <div class="model-image-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?q=80&w=1000&auto=format&fit=crop"
+                alt="Nova"
+                class="model-image"
+              />
+              <div class="grain-overlay"></div>
+            </div>
+            <div class="model-overlay">
+              <div class="model-top">
+                <span class="badge">Available</span>
+                <span class="id-label">003</span>
+              </div>
+              <div class="model-name-wrapper">
+                <h3 class="model-name">Nova</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="model-card" data-index="3">
+            <div class="model-image-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop"
+                alt="Zion"
+                class="model-image"
+              />
+              <div class="grain-overlay"></div>
+            </div>
+            <div class="model-overlay">
+              <div class="model-top">
+                <span class="badge">Available</span>
+                <span class="id-label">004</span>
+              </div>
+              <div class="model-name-wrapper">
+                <h3 class="model-name">Zion</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom block -->
+          <div class="gallery-custom">
+            <i data-lucide="plus" class="icon-lg"></i>
+            <div>
+              <h3 class="gallery-custom-title">Custom</h3>
+              <p class="gallery-custom-sub">Commission a unique face</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEURAL CASTING PLACEHOLDER -->
+    <section class="section neural-casting">
+      <div class="neural-casting-inner">
+        [Neural Casting Module Loaded]
+      </div>
+    </section>
+
+    <!-- AI SUPERIORITY -->
+    <section class="section ai-superiority">
+      <div class="container">
+        <h2 class="section-label">Operational Superiority</h2>
+        <h3 class="ai-title">
+          Beyond Human<br />
+          <span class="hero-stroke">Limitations</span>
+        </h3>
+      </div>
+
+      <div class="ai-rows">
+        <div class="ai-row">
+          <div class="ai-row-left">
+            <i data-lucide="clock" class="icon-sm muted"></i>
+            <h3 class="ai-row-title">Temporal Independence</h3>
+          </div>
+          <div class="ai-row-right">
+            <p>24/7 Availability. No scheduling conflicts. No jet lag.</p>
+          </div>
+        </div>
+
+        <div class="ai-row">
+          <div class="ai-row-left">
+            <i data-lucide="minus" class="icon-sm muted"></i>
+            <h3 class="ai-row-title">Zero Logistics</h3>
+          </div>
+          <div class="ai-row-right">
+            <p>No travel costs. No studios. No makeup teams required.</p>
+          </div>
+        </div>
+
+        <div class="ai-row">
+          <div class="ai-row-left">
+            <i data-lucide="infinity" class="icon-sm muted"></i>
+            <h3 class="ai-row-title">Infinite Scale</h3>
+          </div>
+          <div class="ai-row-right">
+            <p>Unlimited volume of shots, angles, and variations on demand.</p>
+          </div>
+        </div>
+
+        <div class="ai-row">
+          <div class="ai-row-left">
+            <i data-lucide="zap" class="icon-sm muted"></i>
+            <h3 class="ai-row-title">Absolute Control</h3>
+          </div>
+          <div class="ai-row-right">
+            <p>Total customization of mood, morphology, and environment.</p>
+          </div>
+        </div>
+
+        <div class="ai-row">
+          <div class="ai-row-left">
+            <i data-lucide="shield" class="icon-sm muted"></i>
+            <h3 class="ai-row-title">Brand Safety</h3>
+          </div>
+          <div class="ai-row-right">
+            <p>Zero risk of behavioral scandal. Deterministic reputation.</p>
+          </div>
+        </div>
+
+        <div class="ai-row">
+          <div class="ai-row-left">
+            <i data-lucide="globe" class="icon-sm muted"></i>
+            <h3 class="ai-row-title">Global Adaptation</h3>
+          </div>
+          <div class="ai-row-right">
+            <p>Instantly adapt ethnicity and features for international markets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEURAL MOTION (VIDEO SERVICE) -->
+    <section id="video" class="section neural-motion">
+      <div class="grid-bg"></div>
+      <div class="container neural-motion-inner">
+        <div class="neural-motion-left">
+          <div class="tag-new">New Service Available</div>
+          <h2 class="neural-motion-title">
+            Neural<br />Motion
+          </h2>
+          <p class="neural-motion-sub">
+            Cinematic AI Video Generation for Social Media & Advertising.
+          </p>
+
+          <div class="neural-motion-features">
+            <div class="nm-feature">
+              <i data-lucide="video" class="icon-xs"></i>
+              <span>Photorealistic 4K Output</span>
+            </div>
+            <div class="nm-feature">
+              <i data-lucide="video" class="icon-xs"></i>
+              <span>Vertical (9:16) & Horizontal Formats</span>
+            </div>
+            <div class="nm-feature">
+              <i data-lucide="video" class="icon-xs"></i>
+              <span>Dynamic AI Avatars for Brands</span>
+            </div>
+            <div class="nm-feature">
+              <i data-lucide="video" class="icon-xs"></i>
+              <span>Production time: 24-48 Hours</span>
+            </div>
+            <div class="nm-feature">
+              <i data-lucide="video" class="icon-xs"></i>
+              <span>Cost Efficiency: 20x vs Traditional Shoot</span>
+            </div>
+            <div class="nm-feature">
+              <i data-lucide="video" class="icon-xs"></i>
+              <span>Optional: Neural Voice & Lip-Sync</span>
+            </div>
+          </div>
+
+          <button class="strict-button strict-button-outline-black">
+            <span class="strict-button-inner">
+              <span>Request Video Showreel</span>
+              <i data-lucide="arrow-right" class="icon-xxs"></i>
+            </span>
+          </button>
+        </div>
+
+        <div class="neural-motion-right">
+          <div class="video-card">
+            <img
+              src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2000&auto=format&fit=crop"
+              alt="AI Video Preview"
+              class="video-image"
+            />
+            <div class="video-play">
+              <div class="video-play-inner">
+                <i data-lucide="monitor-play" class="icon-md"></i>
+              </div>
+            </div>
+            <div class="video-label">
+              [REC] Neural_Stream_v04.mp4
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="process" class="section how-it-works">
+      <div class="container how-header">
+        <h2 class="section-label">Methodology</h2>
+        <h3 class="how-title">Precision Process</h3>
+      </div>
+
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="how-step-inner container">
+            <div class="how-index">/ 01</div>
+            <h3 class="how-step-title">Selection</h3>
+            <p class="how-step-desc">
+              Access our proprietary database. Filter by phenotypic traits.
+            </p>
+            <i data-lucide="arrow-right" class="icon-sm arrow-rotate"></i>
+          </div>
+        </div>
+
+        <div class="how-step">
+          <div class="how-step-inner container">
+            <div class="how-index">/ 02</div>
+            <h3 class="how-step-title">Integration</h3>
+            <p class="how-step-desc">
+              Upload apparel assets. Our neural net maps fabric physics.
+            </p>
+            <i data-lucide="arrow-right" class="icon-sm arrow-rotate"></i>
+          </div>
+        </div>
+
+        <div class="how-step">
+          <div class="how-step-inner container">
+            <div class="how-index">/ 03</div>
+            <h3 class="how-step-title">Rendering</h3>
+            <p class="how-step-desc">
+              High-resolution output generation in &lt; 24 hours.
+            </p>
+            <i data-lucide="arrow-right" class="icon-sm arrow-rotate"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section pricing">
+      <div class="pricing-grid">
+        <div class="pricing-col">
+          <div class="pricing-header">
+            <h3 class="pricing-name">Cast</h3>
+          </div>
+          <div class="pricing-price">€490</div>
+          <ul class="pricing-features">
+            <li><span class="plus-sign">+</span> 5 Renders</li>
+            <li><span class="plus-sign">+</span> Standard License</li>
+            <li><span class="plus-sign">+</span> 72h Delivery</li>
+          </ul>
+          <button class="pricing-button">Choose Plan</button>
+        </div>
+
+        <div class="pricing-col pricing-highlight">
+          <div class="pricing-header">
+            <h3 class="pricing-name">Runway</h3>
+            <i data-lucide="star" class="icon-xs filled"></i>
+          </div>
+          <div class="pricing-price">€1290</div>
+          <ul class="pricing-features">
+            <li><span class="plus-sign">+</span> 20 Renders</li>
+            <li><span class="plus-sign">+</span> Commercial Rights</li>
+            <li><span class="plus-sign">+</span> 24h Delivery</li>
+            <li><span class="plus-sign">+</span> 4K Output</li>
+          </ul>
+          <button class="pricing-button">Choose Plan</button>
+        </div>
+
+        <div class="pricing-col">
+          <div class="pricing-header">
+            <h3 class="pricing-name">Maison</h3>
+          </div>
+          <div class="pricing-price">Custom</div>
+          <ul class="pricing-features">
+            <li><span class="plus-sign">+</span> Unlimited</li>
+            <li><span class="plus-sign">+</span> Exclusive Models</li>
+            <li><span class="plus-sign">+</span> API Access</li>
+            <li><span class="plus-sign">+</span> Dedicated Team</li>
+          </ul>
+          <button class="pricing-button">Choose Plan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <h1 class="footer-logo">
+            Soul<span class="footer-dot">.</span>
+          </h1>
+          <button class="strict-button strict-button-inverted">
+            <span class="strict-button-inner">
+              <span>Book Consultation</span>
+              <i data-lucide="arrow-right" class="icon-xxs"></i>
+            </span>
+          </button>
+        </div>
+
+        <div class="footer-grid">
+          <div>
+            <span class="footer-title">Paris Office</span>
+            <p>12 Rue du Mail<br />75002 Paris</p>
+          </div>
+          <div>
+            <span class="footer-title">Connect</span>
+            <ul>
+              <li>Instagram</li>
+              <li>LinkedIn</li>
+            </ul>
+          </div>
+          <div>
+            <span class="footer-title">Legal</span>
+            <ul>
+              <li>Terms</li>
+              <li>Privacy</li>
+            </ul>
+          </div>
+          <div class="footer-right">
+            <span class="footer-title">Copyright</span>
+            <p>© 2024 Soul Fashion AI</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
