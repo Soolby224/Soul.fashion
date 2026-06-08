@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Solshine — Solar energy that moves the world forward</title>
+<meta name="description" content="Solshine — nous concevons et installons des systèmes solaires haute performance pour les particuliers et les entreprises." />
+
+<!-- Tailwind CSS (Play CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          lime: {
+            DEFAULT: '#C8F500',
+            500: '#C8F500',
+            600: '#B6E000',
+          },
+          forest: {
+            DEFAULT: '#0F2A1E',
+            900: '#0B2017',
+            800: '#0F2A1E',
+            700: '#163A2A',
+          },
+          cream: '#F4F1E6',
+          paper: '#F4F4F2',
+        },
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        },
+        boxShadow: {
+          card: '0 24px 60px -20px rgba(15,42,30,0.25)',
+        }
+      }
+    }
+  }
+</script>
+
+<!-- Fonts + icons -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+  html, body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+  ::selection { background:#C8F500; color:#0F2A1E; }
+  /* hide scrollbars on carousels */
+  .no-scrollbar::-webkit-scrollbar { display:none; }
+  .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+  /* scroll reveal */
+  .reveal { opacity:0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity:1; transform: none; }
+  /* FAQ */
+  .faq-body { max-height:0; overflow:hidden; transition:max-height .4s ease; }
+  details summary::-webkit-details-marker { display:none; }
+  .tight { letter-spacing:-0.02em; }
+</style>
+</head>
+
+<body class="bg-white text-forest-900 antialiased tight">
+
+<!-- ============ HEADER ============ -->
+<header id="header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div id="navbar" class="mt-4 flex items-center justify-between rounded-2xl px-4 py-3 transition-all duration-300">
+      <!-- logo -->
+      <a href="#top" class="flex items-center gap-2 font-extrabold text-lg">
+        <span class="grid place-items-center w-8 h-8 rounded-lg bg-lime text-forest-900">
+          <i data-lucide="sun" class="w-5 h-5"></i>
+        </span>
+        <span class="nav-text">Solshine</span>
+      </a>
+
+      <!-- desktop nav -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium">
+        <a href="#top" class="nav-text px-3 py-2 rounded-lg hover:bg-black/5 transition">Home</a>
+        <a href="#about" class="nav-text px-3 py-2 rounded-lg hover:bg-black/5 transition">About us</a>
+        <a href="#team" class="nav-text px-3 py-2 rounded-lg hover:bg-black/5 transition">Team</a>
+        <a href="#news" class="nav-text px-3 py-2 rounded-lg hover:bg-black/5 transition">News</a>
+        <!-- services dropdown -->
+        <div class="relative group">
+          <button class="nav-text flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-black/5 transition">
+            Services <i data-lucide="chevron-down" class="w-4 h-4 transition group-hover:rotate-180"></i>
+          </button>
+          <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all absolute left-0 top-full pt-2 w-60">
+            <div class="rounded-2xl bg-white text-forest-900 shadow-card border border-black/5 p-2">
+              <a href="#services" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper transition"><i data-lucide="wrench" class="w-4 h-4 text-forest-700"></i> Solar maintenance</a>
+              <a href="#services" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper transition"><i data-lucide="plug-zap" class="w-4 h-4 text-forest-700"></i> Off-grid installation</a>
+              <a href="#services" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper transition"><i data-lucide="droplets" class="w-4 h-4 text-forest-700"></i> Panel cleaning</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- right actions -->
+      <div class="flex items-center gap-2">
+        <button aria-label="Rechercher" class="nav-text grid place-items-center w-10 h-10 rounded-xl hover:bg-black/5 transition">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-lime px-4 py-2.5 text-sm font-semibold text-forest-900 hover:bg-lime-600 transition">
+          Get in touch <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+        <!-- mobile burger -->
+        <button id="burger" aria-label="Menu" class="lg:hidden nav-text grid place-items-center w-10 h-10 rounded-xl hover:bg-black/5 transition">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- mobile menu -->
+  <div id="mobileMenu" class="lg:hidden hidden px-5">
+    <div class="mt-2 rounded-2xl bg-white shadow-card border border-black/5 p-3 text-forest-900">
+      <a href="#top" class="block px-3 py-3 rounded-xl hover:bg-paper font-medium">Home</a>
+      <a href="#about" class="block px-3 py-3 rounded-xl hover:bg-paper font-medium">About us</a>
+      <a href="#team" class="block px-3 py-3 rounded-xl hover:bg-paper font-medium">Team</a>
+      <a href="#news" class="block px-3 py-3 rounded-xl hover:bg-paper font-medium">News</a>
+      <a href="#services" class="block px-3 py-3 rounded-xl hover:bg-paper font-medium">Services</a>
+      <a href="#contact" class="mt-2 flex items-center justify-center gap-2 rounded-xl bg-lime px-4 py-3 font-semibold text-forest-900">Get in touch <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="relative min-h-screen flex items-center overflow-hidden">
+  <!-- bg -->
+  <div class="absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1920&q=80" alt="" class="w-full h-full object-cover" onerror="this.style.display='none'">
+    <div class="absolute inset-0 bg-gradient-to-r from-forest-900/90 via-forest-900/60 to-forest-900/30"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-forest-900/80 to-transparent"></div>
+  </div>
+
+  <div class="relative mx-auto max-w-7xl w-full px-5 lg:px-8 pt-32 pb-16 grid lg:grid-cols-2 gap-10 items-center">
+    <!-- left copy -->
+    <div class="text-white">
+      <h1 class="text-5xl sm:text-6xl font-extrabold leading-[1.02] reveal">
+        Solar energy<br>that moves the<br><span class="text-lime">world forward</span>
+      </h1>
+      <p class="mt-6 max-w-md text-white/80 reveal">
+        At Solshine, we design and deliver solar systems that maximize efficiency and long-term value. Join the shift toward renewable energy and take control of your power—today and for the future.
+      </p>
+      <div class="mt-8 flex items-center gap-4 reveal">
+        <a href="#about" class="inline-flex items-center gap-2 rounded-xl bg-lime px-5 py-3 font-semibold text-forest-900 hover:bg-lime-600 transition">
+          Explore solutions <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- eligibility wizard card -->
+    <div class="lg:justify-self-end w-full max-w-md reveal">
+      <div class="rounded-3xl bg-white shadow-card p-6 sm:p-7">
+        <!-- progress -->
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold tracking-widest text-forest-700/60 uppercase">Étape <span id="stepLabel">1</span>/3</span>
+          <div class="flex gap-1.5">
+            <span data-dot="1" class="dot h-1.5 w-7 rounded-full bg-lime"></span>
+            <span data-dot="2" class="dot h-1.5 w-7 rounded-full bg-black/10"></span>
+            <span data-dot="3" class="dot h-1.5 w-7 rounded-full bg-black/10"></span>
+          </div>
+        </div>
+
+        <form id="eligForm" class="mt-4">
+          <!-- step 1 -->
+          <div class="elig-step" data-step="1">
+            <h3 class="text-2xl font-extrabold">Évaluez votre éligibilité</h3>
+            <p class="text-sm text-forest-700/60 mt-1">Gratuit, sans engagement, en 60 secondes.</p>
+
+            <label class="block mt-5 text-[11px] font-semibold tracking-widest text-forest-700/60 uppercase">Type d'habitation</label>
+            <div class="mt-2 grid grid-cols-2 gap-2" id="habitat">
+              <button type="button" data-val="Maison" class="habitat-btn is-active flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition">
+                <i data-lucide="home" class="w-4 h-4"></i> Maison
+              </button>
+              <button type="button" data-val="Appartement" class="habitat-btn flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition">
+                <i data-lucide="building-2" class="w-4 h-4"></i> Appartement
+              </button>
+            </div>
+
+            <label class="block mt-4 text-[11px] font-semibold tracking-widest text-forest-700/60 uppercase">Surface du logement</label>
+            <select id="surface" class="mt-2 w-full rounded-xl border border-black/10 bg-paper px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-lime">
+              <option value="">Choisir une surface</option>
+              <option>Moins de 60 m²</option>
+              <option>60 – 100 m²</option>
+              <option>100 – 150 m²</option>
+              <option>Plus de 150 m²</option>
+            </select>
+          </div>
+
+          <!-- step 2 -->
+          <div class="elig-step hidden" data-step="2">
+            <h3 class="text-2xl font-extrabold">Votre consommation</h3>
+            <p class="text-sm text-forest-700/60 mt-1">Pour estimer vos économies potentielles.</p>
+
+            <label class="block mt-5 text-[11px] font-semibold tracking-widest text-forest-700/60 uppercase">Facture annuelle d'électricité</label>
+            <select id="facture" class="mt-2 w-full rounded-xl border border-black/10 bg-paper px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-lime">
+              <option value="">Choisir un montant</option>
+              <option>Moins de 1 000 €</option>
+              <option>1 000 – 2 000 €</option>
+              <option>2 000 – 3 500 €</option>
+              <option>Plus de 3 500 €</option>
+            </select>
+
+            <label class="block mt-4 text-[11px] font-semibold tracking-widest text-forest-700/60 uppercase">Type de toiture</label>
+            <select id="toiture" class="mt-2 w-full rounded-xl border border-black/10 bg-paper px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-lime">
+              <option value="">Choisir un type</option>
+              <option>Tuiles</option>
+              <option>Ardoise</option>
+              <option>Toit plat</option>
+              <option>Je ne sais pas</option>
+            </select>
+          </div>
+
+          <!-- step 3 -->
+          <div class="elig-step hidden" data-step="3">
+            <h3 class="text-2xl font-extrabold">Vos coordonnées</h3>
+            <p class="text-sm text-forest-700/60 mt-1">Pour recevoir votre étude personnalisée.</p>
+
+            <input id="elName" type="text" placeholder="Nom complet" class="mt-5 w-full rounded-xl border border-black/10 bg-paper px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-lime">
+            <input id="elEmail" type="email" placeholder="Adresse e-mail" class="mt-3 w-full rounded-xl border border-black/10 bg-paper px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-lime">
+            <input id="elPhone" type="tel" placeholder="Téléphone" class="mt-3 w-full rounded-xl border border-black/10 bg-paper px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-lime">
+          </div>
+
+          <!-- result -->
+          <div class="elig-step hidden" data-step="done">
+            <div class="grid place-items-center w-14 h-14 rounded-2xl bg-lime mx-auto">
+              <i data-lucide="check" class="w-8 h-8 text-forest-900"></i>
+            </div>
+            <h3 class="mt-4 text-2xl font-extrabold text-center">Vous êtes éligible ! 🎉</h3>
+            <p id="resultText" class="text-sm text-forest-700/70 mt-2 text-center"></p>
+            <button type="button" id="restart" class="mt-5 w-full rounded-xl border border-black/10 px-4 py-3 text-sm font-semibold hover:bg-paper transition">Recommencer</button>
+          </div>
+
+          <!-- nav buttons -->
+          <div id="wizardNav" class="mt-5 flex items-center gap-2">
+            <button type="button" id="prevBtn" class="hidden items-center gap-2 rounded-xl border border-black/10 px-4 py-3 text-sm font-semibold hover:bg-paper transition">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+            <button type="submit" id="nextBtn" class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-forest-900 px-4 py-3 text-sm font-semibold text-white hover:bg-forest-700 transition">
+              <span id="nextLabel">Voir mon éligibilité</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <p id="formError" class="hidden mt-2 text-xs text-red-600 text-center">Merci de remplir tous les champs.</p>
+        </form>
+
+        <!-- reviews -->
+        <div class="mt-5 flex items-center justify-between border-t border-black/5 pt-4">
+          <div class="flex items-center gap-3">
+            <div class="flex -space-x-2">
+              <img class="w-7 h-7 rounded-full ring-2 ring-white object-cover" src="https://i.pravatar.cc/64?img=11" alt="">
+              <img class="w-7 h-7 rounded-full ring-2 ring-white object-cover" src="https://i.pravatar.cc/64?img=32" alt="">
+              <img class="w-7 h-7 rounded-full ring-2 ring-white object-cover" src="https://i.pravatar.cc/64?img=45" alt="">
+            </div>
+            <div class="text-xs leading-tight">
+              <p class="font-bold">100+ reviews</p>
+              <p class="text-forest-700/60">4.96 of 5 ★</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-paper px-3 py-1.5 text-xs font-medium">🇫🇷 Made in France</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOGOS STRIP ============ -->
+<section class="bg-paper">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8 py-8 flex flex-col md:flex-row items-center gap-6 md:gap-12">
+    <p class="text-sm font-semibold text-forest-700/70 shrink-0">Supported by the world's<br class="hidden md:block">top venture capitalists</p>
+    <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 opacity-50">
+      <span class="text-xl font-extrabold tracking-tight">◇ logoipsum</span>
+      <span class="text-xl font-extrabold tracking-tight">✦ logoipsum</span>
+      <span class="text-xl font-extrabold tracking-tight italic">logoipsum</span>
+      <span class="text-xl font-extrabold tracking-tight">◎ LOGO</span>
+      <span class="text-xl font-extrabold tracking-tight">▣ LOGO</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="mx-auto max-w-7xl px-5 lg:px-8 py-20 lg:py-28">
+  <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <div class="reveal">
+      <p class="text-xs font-semibold text-forest-700/50">/ About</p>
+      <h2 class="mt-3 text-4xl sm:text-5xl font-extrabold leading-[1.05]">Smart Solar Solutions<br>for Modern Homes</h2>
+      <p class="mt-5 max-w-md text-forest-700/70">We design and install high-performance solar systems that help homeowners reduce electricity bills and transition to clean energy.</p>
+      <a href="#services" class="mt-7 inline-flex items-center gap-3 rounded-xl bg-forest-900 px-5 py-3 font-semibold text-white hover:bg-forest-700 transition">
+        Explore Solar Solutions
+        <span class="grid place-items-center w-7 h-7 rounded-lg bg-lime text-forest-900"><i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+      </a>
+    </div>
+
+    <!-- image card -->
+    <div class="reveal relative rounded-3xl overflow-hidden shadow-card group">
+      <img src="https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?auto=format&fit=crop&w=1000&q=80" alt="Professional Solar Setup" class="w-full h-[420px] object-cover group-hover:scale-105 transition duration-700" onerror="this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80'">
+      <div class="absolute inset-0 bg-gradient-to-t from-forest-900/85 via-forest-900/10 to-transparent"></div>
+      <div class="absolute bottom-0 p-6 text-white">
+        <p class="text-xs text-white/70">02 / 07 / 2024</p>
+        <h3 class="mt-1 text-2xl font-extrabold">Professional Solar Setup</h3>
+        <p class="mt-1 text-sm text-white/75 max-w-sm">Certified technicians installing rooftop solar systems ensuring safety, efficiency and reliable clean energy production.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- stats -->
+  <div class="mt-14 grid sm:grid-cols-3 gap-4">
+    <div class="reveal rounded-2xl border border-black/5 bg-paper p-6 flex items-start gap-4">
+      <i data-lucide="shield-check" class="w-7 h-7 text-forest-700 shrink-0 mt-1"></i>
+      <div>
+        <p class="text-3xl font-extrabold"><span class="counter" data-to="10">0</span>+</p>
+        <p class="text-sm text-forest-700/60">Solar Industry Experience</p>
+      </div>
+    </div>
+    <div class="reveal rounded-2xl border border-black/5 bg-paper p-6 flex items-start gap-4">
+      <i data-lucide="wrench" class="w-7 h-7 text-forest-700 shrink-0 mt-1"></i>
+      <div>
+        <p class="text-3xl font-extrabold"><span class="counter" data-to="500">0</span>+</p>
+        <p class="text-sm text-forest-700/60">Solar Projects Installed</p>
+      </div>
+    </div>
+    <div class="reveal rounded-2xl border border-black/5 bg-paper p-6 flex items-start gap-4">
+      <i data-lucide="badge-check" class="w-7 h-7 text-forest-700 shrink-0 mt-1"></i>
+      <div>
+        <p class="text-3xl font-extrabold"><span class="counter" data-to="20">0</span>Years</p>
+        <p class="text-sm text-forest-700/60">Panel Performance Warranty</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="bg-white pb-20 lg:pb-28">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="text-center reveal">
+      <p class="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-forest-900"><i data-lucide="zap" class="w-4 h-4"></i> Our services</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl font-extrabold leading-[1.05]">Customized solar energy<br>systems that fit your needs</h2>
+      <p class="mt-5 max-w-2xl mx-auto text-forest-700/70">Our team designs and installs tailored solar energy systems based on your unique energy usage, property layout, and budget—ensuring maximum efficiency, long-term savings, and energy independence.</p>
+    </div>
+
+    <!-- carousel -->
+    <div class="relative mt-12">
+      <div id="servicesTrack" class="no-scrollbar flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2">
+        <!-- card -->
+        <article class="snap-start shrink-0 w-[88%] sm:w-[420px]">
+          <div class="relative rounded-3xl overflow-hidden h-[380px] group">
+            <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" alt="">
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-900/90 to-transparent"></div>
+            <div class="absolute top-4 left-4 grid place-items-center w-11 h-11 rounded-xl bg-lime text-forest-900"><i data-lucide="wrench" class="w-5 h-5"></i></div>
+            <h3 class="absolute bottom-5 left-5 right-5 text-2xl font-extrabold text-white">Solar system<br>maintenance</h3>
+          </div>
+        </article>
+        <article class="snap-start shrink-0 w-[88%] sm:w-[420px]">
+          <div class="relative rounded-3xl overflow-hidden h-[380px] group">
+            <img src="https://images.unsplash.com/photo-1545208942-e1f31a3a8e92?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" alt="" onerror="this.src='https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=800&q=80'">
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-900/90 to-transparent"></div>
+            <div class="absolute top-4 left-4 grid place-items-center w-11 h-11 rounded-xl bg-lime text-forest-900"><i data-lucide="plug-zap" class="w-5 h-5"></i></div>
+            <h3 class="absolute bottom-5 left-5 right-5 text-2xl font-extrabold text-white">Off grid solar<br>installation</h3>
+          </div>
+        </article>
+        <article class="snap-start shrink-0 w-[88%] sm:w-[420px]">
+          <div class="relative rounded-3xl overflow-hidden h-[380px] group">
+            <img src="https://images.unsplash.com/photo-1591964006776-90b1f7d51f80?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" alt="" onerror="this.src='https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=800&q=80'">
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-900/90 to-transparent"></div>
+            <div class="absolute top-4 right-4 grid place-items-center w-11 h-11 rounded-full bg-lime text-forest-900"><i data-lucide="arrow-up-right" class="w-5 h-5"></i></div>
+            <h3 class="absolute bottom-5 left-5 right-5 text-2xl font-extrabold text-white">Solar panel<br>cleaning services</h3>
+          </div>
+        </article>
+        <article class="snap-start shrink-0 w-[88%] sm:w-[420px]">
+          <div class="relative rounded-3xl overflow-hidden h-[380px] group">
+            <img src="https://images.unsplash.com/photo-1542336391-ae2936d8efe4?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" alt="" onerror="this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80'">
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-900/90 to-transparent"></div>
+            <div class="absolute top-4 left-4 grid place-items-center w-11 h-11 rounded-xl bg-lime text-forest-900"><i data-lucide="battery-charging" class="w-5 h-5"></i></div>
+            <h3 class="absolute bottom-5 left-5 right-5 text-2xl font-extrabold text-white">Battery storage<br>solutions</h3>
+          </div>
+        </article>
+      </div>
+
+      <!-- arrows -->
+      <button data-carousel="servicesTrack" data-dir="-1" class="carousel-arrow absolute -left-3 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full bg-forest-900 text-white shadow-lg hover:bg-forest-700 transition"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+      <button data-carousel="servicesTrack" data-dir="1" class="carousel-arrow absolute -right-3 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full bg-forest-900 text-white shadow-lg hover:bg-forest-700 transition"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUN FACT / EXPERIENCE ============ -->
+<section id="news" class="mx-auto max-w-7xl px-5 lg:px-8 pb-20 lg:pb-28">
+  <div class="text-center reveal">
+    <p class="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-forest-900"><i data-lucide="zap" class="w-4 h-4"></i> Fun fact</p>
+    <h2 class="mt-4 text-4xl sm:text-5xl font-extrabold"><span class="counter" data-to="10">0</span>+ years of experience<br>in the solar industry</h2>
+  </div>
+
+  <div class="mt-12 grid lg:grid-cols-2 gap-5">
+    <!-- big image -->
+    <div class="reveal rounded-3xl overflow-hidden h-[320px] lg:h-auto lg:row-span-2 group">
+      <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1000&q=80" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" alt="">
+    </div>
+    <!-- green card 1 -->
+    <div class="reveal rounded-3xl bg-lime p-7 flex flex-col justify-between min-h-[200px]">
+      <i data-lucide="wind" class="w-9 h-9 text-forest-900"></i>
+      <div>
+        <h3 class="text-2xl font-extrabold text-forest-900">Wind turbine repair</h3>
+        <p class="mt-1 text-sm text-forest-900/70 max-w-sm">Expert repair and maintenance services to keep wind turbines operating efficiently and safely.</p>
+        <button class="mt-4 inline-flex items-center gap-2 rounded-xl bg-forest-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-forest-700 transition">View services <i data-lucide="arrow-up-right" class="w-4 h-4"></i></button>
+      </div>
+    </div>
+    <!-- green card 2 -->
+    <div class="reveal rounded-3xl bg-forest-900 p-7 flex flex-col justify-between min-h-[200px] text-white">
+      <i data-lucide="battery-charging" class="w-9 h-9 text-lime"></i>
+      <div>
+        <h3 class="text-2xl font-extrabold">Solar inverter repair</h3>
+        <p class="mt-1 text-sm text-white/70 max-w-sm">We diagnose and fix inverter faults to restore your system's full energy output quickly.</p>
+        <button class="mt-4 inline-flex items-center gap-2 rounded-xl bg-lime px-4 py-2.5 text-sm font-semibold text-forest-900 hover:bg-lime-600 transition">View services <i data-lucide="arrow-up-right" class="w-4 h-4"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY US (Plus qu'un installateur) ============ -->
+<section id="team" class="bg-paper py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div class="reveal max-w-2xl">
+        <p class="text-xs font-bold tracking-widest uppercase text-forest-700/60">Pourquoi nous ?</p>
+        <h2 class="mt-3 text-4xl sm:text-5xl font-extrabold leading-[1.05]">Plus qu'un installateur, <span class="text-forest-700/40">un</span><br><span class="text-forest-700/40">partenaire</span> énergétique.</h2>
+      </div>
+      <div class="flex gap-2">
+        <button data-carousel="whyTrack" data-dir="-1" class="carousel-arrow grid place-items-center w-11 h-11 rounded-full border border-forest-900/20 hover:bg-forest-900 hover:text-white transition"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+        <button data-carousel="whyTrack" data-dir="1" class="carousel-arrow grid place-items-center w-11 h-11 rounded-full border border-forest-900/20 hover:bg-forest-900 hover:text-white transition"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+
+    <div id="whyTrack" class="no-scrollbar mt-10 flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2">
+      <!-- card -->
+      <article class="snap-start shrink-0 w-[85%] sm:w-[330px] rounded-3xl bg-cream p-5 border border-black/5">
+        <p class="text-[11px] font-semibold tracking-widest uppercase text-forest-700/50">01 — Installation</p>
+        <h3 class="mt-3 text-lg font-bold leading-snug">On installe bien plus que des panneaux : maintenance incluse pendant 5 ans</h3>
+        <div class="mt-4 rounded-2xl overflow-hidden h-44">
+          <img src="https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="">
+        </div>
+        <a href="#" class="mt-4 inline-flex items-center gap-2 rounded-full bg-forest-900 pl-4 pr-1 py-1 text-xs font-semibold text-white">En savoir plus <span class="grid place-items-center w-6 h-6 rounded-full bg-lime text-forest-900"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span></a>
+      </article>
+      <article class="snap-start shrink-0 w-[85%] sm:w-[330px] rounded-3xl bg-cream p-5 border border-black/5">
+        <p class="text-[11px] font-semibold tracking-widest uppercase text-forest-700/50">02 — Tarifs</p>
+        <h3 class="mt-3 text-lg font-bold leading-snug">Le meilleur prix pour votre installation solaire, à partir de 5 000 € TTC</h3>
+        <div class="mt-4 rounded-2xl overflow-hidden h-44">
+          <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="" onerror="this.src='https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=600&q=80'">
+        </div>
+        <a href="#" class="mt-4 inline-flex items-center gap-2 rounded-full bg-forest-900 pl-4 pr-1 py-1 text-xs font-semibold text-white">En savoir plus <span class="grid place-items-center w-6 h-6 rounded-full bg-lime text-forest-900"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span></a>
+      </article>
+      <article class="snap-start shrink-0 w-[85%] sm:w-[330px] rounded-3xl bg-cream p-5 border border-black/5">
+        <p class="text-[11px] font-semibold tracking-widest uppercase text-forest-700/50">03 — Satisfaction</p>
+        <h3 class="mt-3 text-lg font-bold leading-snug">4,9/5 sur Trustpilot, c'est le fruit du travail de nos équipes locales avec plus de 2 200 installations</h3>
+        <div class="mt-4 rounded-2xl overflow-hidden h-44">
+          <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="">
+        </div>
+        <a href="#" class="mt-4 inline-flex items-center gap-2 rounded-full bg-forest-900 pl-4 pr-1 py-1 text-xs font-semibold text-white">En savoir plus <span class="grid place-items-center w-6 h-6 rounded-full bg-lime text-forest-900"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span></a>
+      </article>
+      <article class="snap-start shrink-0 w-[85%] sm:w-[330px] rounded-3xl bg-cream p-5 border border-black/5">
+        <p class="text-[11px] font-semibold tracking-widest uppercase text-forest-700/50">04 — Garantie</p>
+        <h3 class="mt-3 text-lg font-bold leading-snug">La performance de vos panneaux garantie 20 ans, ou nous intervenons gratuitement</h3>
+        <div class="mt-4 rounded-2xl overflow-hidden h-44">
+          <img src="https://images.unsplash.com/photo-1545209463-e2825498edbf?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="" onerror="this.src='https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=600&q=80'">
+        </div>
+        <a href="#" class="mt-4 inline-flex items-center gap-2 rounded-full bg-forest-900 pl-4 pr-1 py-1 text-xs font-semibold text-white">En savoir plus <span class="grid place-items-center w-6 h-6 rounded-full bg-lime text-forest-900"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="mx-auto max-w-7xl px-5 lg:px-8 py-20 lg:py-28">
+  <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <!-- image -->
+    <div class="reveal relative rounded-3xl overflow-hidden h-[420px]">
+      <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1000&q=80" class="w-full h-full object-cover" alt="">
+      <div class="absolute bottom-5 right-5 grid place-items-center w-28 h-28 rounded-2xl bg-lime text-forest-900 text-center shadow-card">
+        <div>
+          <p class="text-3xl font-extrabold leading-none">10+</p>
+          <p class="text-[11px] font-medium mt-1 px-2">Years of experience and expertise</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- accordion -->
+    <div class="reveal">
+      <p class="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-forest-900"><i data-lucide="zap" class="w-4 h-4"></i> Have any questions?</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl font-extrabold leading-[1.05]">Have any questions? here<br>some answers for you</h2>
+
+      <div class="mt-8 divide-y divide-black/10" id="faq">
+        <div class="faq-item py-4">
+          <button class="faq-trigger w-full flex items-center justify-between text-left gap-4">
+            <span class="font-semibold">How long does a solar installation usually take?</span>
+            <i data-lucide="plus" class="faq-icon w-5 h-5 shrink-0 transition"></i>
+          </button>
+          <div class="faq-body"><p class="pt-3 text-sm text-forest-700/70">Most residential solar installations are completed within 1–3 days, depending on system size and roof complexity.</p></div>
+        </div>
+        <div class="faq-item py-4">
+          <button class="faq-trigger w-full flex items-center justify-between text-left gap-4">
+            <span class="font-semibold">Do solar panels work on cloudy days?</span>
+            <i data-lucide="plus" class="faq-icon w-5 h-5 shrink-0 transition"></i>
+          </button>
+          <div class="faq-body"><p class="pt-3 text-sm text-forest-700/70">Yes. Solar panels still generate electricity on cloudy days, typically producing 10–25% of their normal output depending on cloud density.</p></div>
+        </div>
+        <div class="faq-item py-4">
+          <button class="faq-trigger w-full flex items-center justify-between text-left gap-4">
+            <span class="font-semibold">What maintenance do solar systems require?</span>
+            <i data-lucide="plus" class="faq-icon w-5 h-5 shrink-0 transition"></i>
+          </button>
+          <div class="faq-body"><p class="pt-3 text-sm text-forest-700/70">Very little—an occasional cleaning and a yearly inspection are usually enough to keep your system running at peak performance.</p></div>
+        </div>
+        <div class="faq-item py-4">
+          <button class="faq-trigger w-full flex items-center justify-between text-left gap-4">
+            <span class="font-semibold">What is grid tie solar solution?</span>
+            <i data-lucide="plus" class="faq-icon w-5 h-5 shrink-0 transition"></i>
+          </button>
+          <div class="faq-body"><p class="pt-3 text-sm text-forest-700/70">A grid-tie system connects to the public electricity grid, letting you draw power when needed and export surplus energy back—often earning credits.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section id="contact" class="mx-auto max-w-7xl px-5 lg:px-8 pb-10">
+  <div class="rounded-[2rem] border border-black/5 bg-paper overflow-hidden">
+    <div class="text-center pt-14 px-6">
+      <h2 class="text-4xl sm:text-5xl font-extrabold leading-[1.05]">Innovative solar energy solutions<br>for sustainable living</h2>
+      <p class="mt-4 max-w-xl mx-auto text-forest-700/70">Powering homes and businesses with clean, renewable solar solutions. Reduce your carbon footprint and energy costs today.</p>
+      <a href="#top" class="mt-7 inline-flex items-center gap-3 rounded-xl bg-forest-900 px-5 py-3 font-semibold text-white hover:bg-forest-700 transition">
+        Get Consultation
+        <span class="grid place-items-center w-7 h-7 rounded-lg bg-lime text-forest-900"><i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+      </a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1600&q=80" class="mt-12 w-full h-[340px] object-cover" alt="" onerror="this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80'">
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="mx-auto max-w-7xl px-5 lg:px-8 py-16">
+  <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div class="lg:col-span-2">
+      <a href="#top" class="flex items-center gap-2 font-extrabold text-xl">
+        <span class="grid place-items-center w-9 h-9 rounded-lg bg-lime text-forest-900"><i data-lucide="sun" class="w-5 h-5"></i></span>
+        SOLARIS <span class="text-forest-700/50 font-semibold text-sm self-end mb-1">ENERGY</span>
+      </a>
+      <p class="mt-4 max-w-xs text-sm text-forest-700/60">Clean renewable energy solutions to help homes and businesses reduce electricity costs.</p>
+      <div class="mt-5 flex gap-2">
+        <a href="#" aria-label="X" class="grid place-items-center w-10 h-10 rounded-xl bg-forest-900 text-white hover:bg-forest-700 transition"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+        <a href="#" aria-label="Facebook" class="grid place-items-center w-10 h-10 rounded-xl bg-forest-900 text-white hover:bg-forest-700 transition"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+        <a href="#" aria-label="Instagram" class="grid place-items-center w-10 h-10 rounded-xl bg-forest-900 text-white hover:bg-forest-700 transition"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+      </div>
+    </div>
+
+    <div>
+      <p class="font-bold">Quick Links:</p>
+      <ul class="mt-4 space-y-3 text-sm text-forest-700/70">
+        <li><a href="#top" class="hover:text-forest-900 transition">Home</a></li>
+        <li><a href="#about" class="hover:text-forest-900 transition">About</a></li>
+        <li><a href="#services" class="hover:text-forest-900 transition">Solutions</a></li>
+        <li><a href="#team" class="hover:text-forest-900 transition">Projects</a></li>
+        <li><a href="#contact" class="hover:text-forest-900 transition">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="font-bold">Contact Us:</p>
+      <ul class="mt-4 space-y-3 text-sm text-forest-700/70">
+        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> projects@solaris.com</li>
+        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> +1 (415)-555-0198</li>
+        <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 mt-0.5"></i> 123 Scheduler St, Tech City, USA</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mt-12 border-t border-black/10 pt-6 text-center text-sm text-forest-700/50">
+    © 2025 Solaris Energy. All rights reserved.
+  </div>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+  // icons
+  lucide.createIcons();
+
+  /* ---------- header scroll state ---------- */
+  const navbar = document.getElementById('navbar');
+  const navTexts = document.querySelectorAll('.nav-text');
+  function onScroll(){
+    if (window.scrollY > 40){
+      navbar.classList.add('bg-white','shadow-card');
+      navTexts.forEach(e=>{ e.classList.remove('text-white'); e.classList.add('text-forest-900'); });
+    } else {
+      navbar.classList.remove('bg-white','shadow-card');
+      navTexts.forEach(e=>{ e.classList.add('text-white'); e.classList.remove('text-forest-900'); });
+    }
+  }
+  // start white over dark hero
+  navTexts.forEach(e=>e.classList.add('text-white'));
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- mobile menu ---------- */
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', ()=> mobileMenu.classList.toggle('hidden'));
+  mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileMenu.classList.add('hidden')));
+
+  /* ---------- carousels ---------- */
+  document.querySelectorAll('.carousel-arrow').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const track = document.getElementById(btn.dataset.carousel);
+      const card = track.querySelector('article');
+      const gap = 20;
+      const amount = (card ? card.offsetWidth : 360) + gap;
+      track.scrollBy({ left: amount * Number(btn.dataset.dir), behavior:'smooth' });
+    });
+  });
+
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll('.faq-trigger').forEach(trigger=>{
+    trigger.addEventListener('click', ()=>{
+      const item = trigger.closest('.faq-item');
+      const body = item.querySelector('.faq-body');
+      const icon = item.querySelector('.faq-icon');
+      const isOpen = body.style.maxHeight && body.style.maxHeight !== '0px';
+      // close all
+      document.querySelectorAll('.faq-body').forEach(b=>b.style.maxHeight='0px');
+      document.querySelectorAll('.faq-icon').forEach(i=>{ i.setAttribute('data-lucide','plus'); });
+      if (!isOpen){
+        body.style.maxHeight = body.scrollHeight + 'px';
+        icon.setAttribute('data-lucide','minus');
+      }
+      lucide.createIcons();
+    });
+  });
+  // open first by default
+  (function(){
+    const first = document.querySelector('.faq-item .faq-body');
+    if(first){ first.style.maxHeight = first.scrollHeight + 'px'; const ic = document.querySelector('.faq-item .faq-icon'); ic.setAttribute('data-lucide','minus'); lucide.createIcons(); }
+  })();
+
+  /* ---------- scroll reveal ---------- */
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* ---------- animated counters ---------- */
+  const counters = document.querySelectorAll('.counter');
+  const cio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el = e.target; const to = +el.dataset.to; let cur = 0;
+      const step = Math.max(1, Math.round(to/40));
+      const t = setInterval(()=>{ cur += step; if(cur>=to){cur=to; clearInterval(t);} el.textContent = cur; }, 30);
+      cio.unobserve(el);
+    });
+  }, {threshold:0.6});
+  counters.forEach(c=>cio.observe(c));
+
+  /* ---------- eligibility wizard ---------- */
+  (function(){
+    let step = 1;
+    const totalSteps = 3;
+    const form = document.getElementById('eligForm');
+    const steps = form.querySelectorAll('.elig-step');
+    const dots = form.querySelectorAll('.dot');
+    const stepLabel = document.getElementById('stepLabel');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const nextLabel = document.getElementById('nextLabel');
+    const wizardNav = document.getElementById('wizardNav');
+    const formError = document.getElementById('formError');
+    const data = { habitat:'Maison' };
+
+    // habitat toggle
+    form.querySelectorAll('.habitat-btn').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        form.querySelectorAll('.habitat-btn').forEach(x=>x.classList.remove('is-active'));
+        b.classList.add('is-active');
+        data.habitat = b.dataset.val;
+      });
+    });
+
+    function show(which){
+      steps.forEach(s=> s.classList.add('hidden'));
+      form.querySelector('[data-step="'+which+'"]').classList.remove('hidden');
+    }
+    function render(){
+      show(step);
+      stepLabel.textContent = step;
+      dots.forEach((d,i)=>{
+        d.classList.toggle('bg-lime', i < step);
+        d.classList.toggle('bg-black/10', i >= step);
+      });
+      prevBtn.classList.toggle('hidden', step===1);
+      prevBtn.classList.toggle('flex', step!==1);
+      nextLabel.textContent = step===totalSteps ? 'Voir mon éligibilité' : 'Continuer';
+      formError.classList.add('hidden');
+    }
+
+    function validate(){
+      if(step===1) return document.getElementById('surface').value !== '';
+      if(step===2) return document.getElementById('facture').value !== '' && document.getElementById('toiture').value !== '';
+      if(step===3){
+        return document.getElementById('elName').value.trim() && document.getElementById('elEmail').value.trim() && document.getElementById('elPhone').value.trim();
+      }
+      return true;
+    }
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(!validate()){ formError.classList.remove('hidden'); return; }
+      if(step < totalSteps){ step++; render(); return; }
+      // finished
+      data.surface = document.getElementById('surface').value;
+      data.facture = document.getElementById('facture').value;
+      const name = document.getElementById('elName').value.trim();
+      document.getElementById('resultText').innerHTML =
+        'Merci <b>'+name+'</b> ! D\'après votre '+data.habitat.toLowerCase()+' de <b>'+data.surface+'</b> et une facture de <b>'+data.facture+'</b>, un conseiller Solshine vous contactera sous 24 h avec une étude gratuite.';
+      steps.forEach(s=>s.classList.add('hidden'));
+      form.querySelector('[data-step="done"]').classList.remove('hidden');
+      wizardNav.classList.add('hidden');
+      formError.classList.add('hidden');
+      dots.forEach(d=>{ d.classList.add('bg-lime'); d.classList.remove('bg-black/10'); });
+      stepLabel.textContent = '✓';
+    });
+
+    prevBtn.addEventListener('click', ()=>{ if(step>1){ step--; render(); } });
+    document.getElementById('restart').addEventListener('click', ()=>{
+      step=1; form.reset(); wizardNav.classList.remove('hidden');
+      form.querySelectorAll('.habitat-btn').forEach((x,i)=> x.classList.toggle('is-active', i===0));
+      data.habitat='Maison';
+      render();
+    });
+
+    render();
+  })();
+</script>
+
+<style>
+  .habitat-btn { border-color: rgba(0,0,0,.1); }
+  .habitat-btn.is-active { background:#0F2A1E; color:#fff; border-color:#0F2A1E; }
+</style>
+</body>
+</html>
